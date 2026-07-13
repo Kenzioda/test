@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="<%= currentLang %>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= t.hero_title %></title>
+    <!-- Tailwind CSS Engine Deployment -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans">
+
+    <!-- Top Navigation Header Component -->
+    <header class="border-b border-slate-800 bg-slate-950/50 backdrop-blur px-6 py-4 flex justify-between items-center">
+        <div class="text-xl font-black tracking-wider text-emerald-400">LOTTO-ENGINE</div>
+        <div class="flex items-center gap-4">
+            <!-- Explicit Manual Language Selection Controls -->
+            <a href="?lang=en" class="text-xs px-3 py-1 rounded border <%= currentLang === 'en' ? 'bg-emerald-500 border-emerald-400 text-slate-950 font-bold' : 'border-slate-700 text-slate-400' %>">EN</a>
+            <a href="?lang=ID" class="text-xs px-3 py-1 rounded border <%= currentLang === 'id' ? 'bg-emerald-500 border-emerald-400 text-slate-950 font-bold' : 'border-slate-700 text-slate-400' %>">ID</a>
+        </div>
+    </header>
+
+    <!-- Main Content Container Frame -->
+    <main class="max-w-6xl mx-auto px-4 py-12">
+        
+        <!-- Hero Conversion Element Section -->
+        <section class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 bg-gradient-to-r from-emerald-400 via-teal-200 to-emerald-500 bg-clip-text text-transparent">
+                <%= t.hero_title %>
+            </h1>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto"><%= t.hero_subtitle %></p>
+        </section>
+
+        <!-- Live Metrics Telemetry Dashboard Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <!-- Dynamic Current Prize Pool Container Card -->
+            <div class="bg-gradient-to-br from-slate-950 to-slate-900 border border-emerald-500/30 rounded-2xl p-8 shadow-xl relative overflow-hidden">
+                <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl"></div>
+                <h3 class="text-slate-400 uppercase text-xs font-bold tracking-widest mb-2"><%= t.pool_label %></h3>
+                <div id="prize-pool-display" class="text-3xl md:text-5xl font-black text-emerald-400 tracking-tight">
+                    Rp 0,00
+                </div>
+            </div>
+
+            <!-- Dynamic Live Competitor Counter Container Card -->
+            <div class="bg-gradient-to-br from-slate-950 to-slate-900 border border-slate-800 rounded-2xl p-8 shadow-xl">
+                <h3 class="text-slate-400 uppercase text-xs font-bold tracking-widest mb-2"><%= t.competitors_label %></h3>
+                <div id="competitor-display" class="text-3xl md:text-5xl font-black text-teal-300 tracking-tight">
+                    0
+                </div>
+            </div>
+        </section>
+
+        <!-- Conversion Transaction Execution Call to Action Button Component -->
+        <section class="text-center mb-16">
+            <button onclick="executeMockTicketPurchase()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-lg font-bold px-8 py-4 rounded-xl shadow-lg shadow-emerald-500/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                <%= t.buy_btn %>
+            </button>
+        </section>
+
+        <!-- Viral Acquisition Drivers Component Interface Box -->
+        <section class="bg-slate-950/40 border border-slate-800 rounded-2xl p-8 mb-16 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+            <div class="md:col-span-2">
+                <h3 class="text-xl font-bold mb-2 text-slate-200"><%= t.referral_title %></h3>
+                <p class="text-sm text-slate-400 leading-relaxed"><%= t.referral_desc %></p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl text-center font-mono text-emerald-400 font-bold tracking-wide select-all cursor-pointer">
+                YOUR-LIVE-REF-LINK
+            </div>
+        </section>
+
+        <!-- Dynamic Closed Data Winner Log Table Component -->
+        <section class="bg-slate-950/60 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 border-b border-slate-800 bg-slate-900/50">
+                <h3 class="font-bold text-lg text-slate-200"><%= t.past_winners_title %></h3>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900/30 text-slate-400 text-xs font-bold uppercase border-b border-slate-800">
+                            <th class="px-6 py-3"><%= t.table_name %></th>
+                            <th class="px-6 py-3"><%= t.table_country %></th>
+                            <th class="px-6 py-3"><%= t.table_account %></th>
+                            <th class="px-6 py-3 text-right"><%= t.table_prize %></th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-sm">
+                        <% if (winners.length === 0) { %>
+                            <tr>
+                                <td colspan="4" class="px-6 py-8 text-center text-slate-500 font-medium">No drawings recorded yet. Continuous processing loops active.</td>
+                            </tr>
+                        <% } else { %>
+                            <% winners.forEach(function(winner) { %>
+                                <tr class="hover:bg-slate-900/20 transition-colors">
+                                    <td class="px-6 py-4 font-semibold text-slate-200"><%= winner.name %></td>
+                                    <td class="px-6 py-4 text-slate-400"><%= winner.country %></td>
+                                    <td class="px-6 py-4 font-mono text-xs text-slate-500"><%= winner.account %></td>
+                                    <td class="px-6 py-4 text-right font-bold text-emerald-400"><%= winner.prize %></td>
+                                </tr>
+                            <% }); %>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Async Telemetry Stream Execution Logic Script -->
+    <script>
+        async function fetchLiveTelemetryData() {
+            try {
+                const response = await fetch('/api/lottery/status');
+                const data = await response.json();
+                
+                // Format total funds counter to Indonesian currency structure dynamically
+                document.getElementById('prize-pool-display').innerText = data.total_prize_pool.toLocaleString('id-ID', {
+                    style: 'currency',
+                    currency: 'IDR',
+                    minimumFractionDigits: 2
+                });
+                
+                document.getElementById('competitor-display').innerText = data.total_competitors.toLocaleString('id-ID');
+            } catch (err) {
+                console.error("Telemetry streaming interruption error:", err);
+            }
+        }
+
+        function executeMockTicketPurchase() {
+            alert("Redirecting to Xendit/Midtrans Gateway Simulator Sandbox...");
+            // Redirect hook can be integrated securely here for production rollout
+        }
+
+        // Loop execution matrix: Stream telemetry fields clean every 3 seconds without screen flickers
+        fetchLiveTelemetryData();
+        setInterval(fetchLiveTelemetryData, 3000);
+    </script>
+</body>
+</html>
